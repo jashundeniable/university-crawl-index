@@ -13,3 +13,5 @@ def test_identity_count_stay_visible():
     assert "sources, canonical and database agree" in out
     assert "281 (2.7%)" in out
     assert "129 (1.3%)" in out
+    assert "ox.ac.uk" in out
+    assert "oxford.ac.uk" in out
