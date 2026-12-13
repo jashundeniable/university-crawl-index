@@ -1,0 +1,15 @@
+import subprocess
+import sys
+
+def test_identity_count_stay_visible():
+    proc = subprocess.run(
+        [sys.executable, "scripts/audit_sources.py"],
+        capture_output=True,
+        text=True,
+        check=False
+    )
+    assert proc.returncode == 0, proc.stderr
+    out = proc.stdout
+    assert "sources, canonical and database agree" in out
+    assert "281 (2.7%)" in out
+    assert "129 (1.3%)" in out
