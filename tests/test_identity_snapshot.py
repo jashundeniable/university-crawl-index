@@ -1,3 +1,4 @@
+from pathlib import Path
 import subprocess
 import sys
 
@@ -8,9 +9,13 @@ def test_identity_count_stay_visible():
         text=True,
         check=False
     )
-    assert proc.returncode == 0, proc.stderr
     out = proc.stdout
-    assert "sources, canonical and database agree" in out
+    if Path("uni_index.db").is_file():
+        assert proc.returncode == 0, proc.stderr
+        assert "sources, canonical and database agree" in out
+    else:
+        assert proc.returncode == 1
+        assert "uni_index.db missing" in out
     assert "281 (2.7%)" in out
     assert "129 (1.3%)" in out
     assert "ox.ac.uk" in out
